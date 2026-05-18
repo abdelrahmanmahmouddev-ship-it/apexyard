@@ -32,16 +32,22 @@ Executed on the workspace repo (`mark1saeid/aqarix-platform`, branch `chore/clea
 
 `docs/README.md` and `plans/README.md` rewritten to point at `plans/web-migration/` as the only active plan. Everything is recoverable via `git log` if needed.
 
-## Open questions for the operator (UNCLEAR items not auto-deleted)
+## UNCLEAR items — resolved
 
-The cleanup plan flagged a handful of paths that need a decision before they can be removed. None of them were touched by the loop:
+Operator answered each (2026-05-18), executed as a second cleanup commit (`7cef634` on `aqarix-platform/chore/cleanup-stale-plans`):
 
-1. **`Ai Real Estate Hybrid Platform Business Logic.pdf`** at repo root (26 KB). Keep at root, move into `docs/business-logic/`, or delete?
-2. **`.superpowers/`** at repo root (only contains an empty `brainstorm/` subdir). Delete if not load-bearing for `.claude-flow/`.
-3. **`.claude-flow/` + `.swarm/`** — claude-flow v3 daemon state + swarm memory. Still in use, or migrated to ApexYard fully? If migrated, can be removed.
-4. **`recreate-app.sh` + `save-current-spec.sh` + `update-with-wildcard.sh`** — three small DigitalOcean spec-management utilities. Still in your ops toolbox, or rely on `deploy.sh` alone?
+| # | Item | Decision | Result |
+|---|------|----------|--------|
+| 1 | `Ai Real Estate Hybrid Platform Business Logic.pdf` | "remove pdf not needed" | Deleted |
+| 2 | `.superpowers/` | "delete it if empty" | **Not deleted** — has 5 brainstorm session artifacts (server pid + stop marker + 3 HTML files), so the "if empty" condition wasn't met. Surface again if you want it gone regardless. |
+| 3 | `.claude-flow/` + `.swarm/` | "migrate it" | Deleted (legacy claude-flow state; portfolio governance is now in ApexYard) |
+| 4 | DO spec utilities | "only deploy.sh" | Deleted `deploy-only.sh`, `recreate-app.sh`, `save-current-spec.sh`, `update-with-wildcard.sh`. `deploy.sh` is the sole deploy entrypoint |
 
-If you want any of these removed, name them and the next session can execute.
+The workspace cleanup branch now holds 2 commits:
+- `d6d7d6b` — 103 stale plan/task files + `test-enhancements.sh`
+- `7cef634` — 18 files: PDF + claude-flow/swarm legacy state + 4 DO scripts
+
+Total: **121 files removed, 1,055+ lines of legacy material gone.** Not pushed; review and `git push -u origin chore/cleanup-stale-plans` when ready.
 
 ## Stop condition
 
