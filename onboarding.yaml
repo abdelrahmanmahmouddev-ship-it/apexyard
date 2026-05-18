@@ -29,10 +29,10 @@
 # Company Information
 # -----------------------------------------------------------------------------
 company:
-  name: "Your Company Name"
-  mission: "What you're building and why"
-  vision: "Where you're headed long-term"
-  website: "https://yourcompany.com"
+  name: "Aqarix"
+  mission: "AI-powered real estate hybrid platform"
+  vision: "Modern, AI-driven property discovery and management"
+  website: ""
 
   # Core values that guide decision-making
   values:
@@ -42,9 +42,18 @@ company:
 
   # What kind of software you build
   products:
-    - name: "Main Product"
-      description: "Brief description of what it does"
-      type: "web-app"  # web-app, mobile-app, api, cli, library, saas
+    - name: "Aqarix Web"
+      description: "Customer-facing real estate web app (Nuxt)"
+      type: "web-app"
+    - name: "Aqarix Backend"
+      description: "Core API + domain logic (NestJS + TypeORM)"
+      type: "api"
+    - name: "Aqarix App"
+      description: "Mobile real-estate companion app"
+      type: "mobile-app"
+    - name: "WAHA OTP Server"
+      description: "WhatsApp OTP delivery service for auth flows"
+      type: "api"
 
 # -----------------------------------------------------------------------------
 # Team Structure
@@ -90,22 +99,15 @@ team:
 tech_stack:
   language: "TypeScript"          # Primary language
   runtime: "Node.js"              # Runtime environment
-  framework: "React"              # Frontend framework (React, Vue, Svelte, etc.)
-  backend: "Express"              # Backend framework (Express, Fastify, NestJS, etc.)
+  framework: "Nuxt"               # Frontend framework (Vue-based, used by aqarix-web)
+  backend: "NestJS"               # Backend framework (used by aqarix-backend)
   database: "PostgreSQL"          # Primary database
-  hosting: "AWS"                  # Cloud provider (AWS, GCP, Azure, Vercel, etc.)
+  hosting: "Cloudflare + Docker"  # wrangler.jsonc + docker-compose.yml in the platform repo
   ci_cd: "GitHub Actions"         # CI/CD platform
-  testing: "Vitest"               # Test framework
+  testing: "Vitest"               # Frontend test framework (Jest on backend)
   e2e_testing: "Playwright"       # E2E test framework
-
-  # Additional tools (uncomment what you use):
-  # orm: "Prisma"
-  # state_management: "Zustand"
-  # styling: "Tailwind CSS"
-  # api_style: "REST"             # REST, GraphQL, gRPC
-  # iac: "Terraform"              # Infrastructure as Code tool
-  # monitoring: "Datadog"
-  # error_tracking: "Sentry"
+  orm: "TypeORM"
+  api_style: "REST"
 
 # -----------------------------------------------------------------------------
 # Project Management

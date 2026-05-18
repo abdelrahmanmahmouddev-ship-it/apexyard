@@ -1,0 +1,75 @@
+version: 1
+
+projects:
+  - name: aqarix-backend
+    repo: mark1saeid/aqarix-platform
+    workspace: workspace/aqarix-platform
+    docs: projects/aqarix-backend
+    status: active
+    tier: P0
+    roles:
+      - tech-lead
+      - backend-engineer
+      - qa-engineer
+    tags:
+      - monorepo
+      - nestjs
+      - typescript
+      - typeorm
+    ticket_prefix: GH
+
+  - name: aqarix-web
+    repo: mark1saeid/aqarix-platform
+    workspace: workspace/aqarix-platform
+    docs: projects/aqarix-web
+    status: active
+    tier: P0
+    roles:
+      - tech-lead
+      - frontend-engineer
+      - ui-designer
+      - qa-engineer
+    tags:
+      - monorepo
+      - nuxt
+      - vue
+      - typescript
+    ticket_prefix: GH
+
+  - name: aqarix-app
+    repo: mark1saeid/aqarix-platform
+    workspace: workspace/aqarix-platform
+    docs: projects/aqarix-app
+    status: active
+    tier: P0
+    roles:
+      - tech-lead
+      - frontend-engineer
+      - qa-engineer
+    tags:
+      - monorepo
+      - mobile
+    ticket_prefix: GH
+
+  - name: waha-otp-server
+    repo: mark1saeid/aqarix-platform
+    workspace: workspace/aqarix-platform
+    docs: projects/waha-otp-server
+    status: active
+    tier: P1
+    roles:
+      - backend-engineer
+      - sre
+    tags:
+      - monorepo
+      - waha
+      - whatsapp
+      - otp
+    ticket_prefix: GH
+
+defaults:
+  status: active
+  tier: P1
+  ticket_prefix: GH
+  roles:
+    - tech-lead
